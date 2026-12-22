@@ -10,8 +10,7 @@ function App() {
       marginTop: '4rem'
     }}>
       <h1>Abdullah Cloud DevOps Portal</h1>
-
-      <p>Release: v1.0 (Containerized with Docker & Jenkins CI/CD)</p>
+Release: v1.1 (Automated CI/CD with Jenkins)
 
       <button onClick={() => setChecks(checks + 1)}>
         Health Checks: {checks}
