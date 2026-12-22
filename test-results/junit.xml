@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<testsuites name="vitest tests" tests="2" failures="0" errors="0" time="0.140554801">
+    <testsuite name="src/App.test.jsx" timestamp="2026-12-22T17:45:20.463Z" hostname="DESKTOP-9RDDRPO" tests="2" failures="0" errors="0" skipped="0" time="0.140554801">
+        <testcase classname="src/App.test.jsx" name="Abdullah Cloud DevOps Portal &gt; renders the portal heading and version" time="0.058053301">
+        </testcase>
+        <testcase classname="src/App.test.jsx" name="Abdullah Cloud DevOps Portal &gt; increments health checks on click" time="0.0774484">
+        </testcase>
+    </testsuite>
+</testsuites>
