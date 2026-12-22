@@ -6,7 +6,7 @@ describe('Abdullah Cloud DevOps Portal', () => {
   it('renders the portal heading and version', () => {
     render(<App />)
     expect(screen.getByText('Abdullah Cloud DevOps Portal')).toBeInTheDocument()
-    expect(screen.getByText(/Release: v1.0/)).toBeInTheDocument()
+expect(screen.getByText(/Release: v1.1/)).toBeInTheDocument();
   })
 
   it('increments health checks on click', () => {
