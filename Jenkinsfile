@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -10,7 +11,6 @@ pipeline {
 
     triggers {
         pollSCM('* * * * *')
-        githubPush()
     }
 
     stages {
@@ -27,7 +27,8 @@ pipeline {
             }
             post {
                 always {
-                    junit allowEmptyResults: true, testResults: 'test-results/junit.xml'
+                    junit allowEmptyResults: true,
+                          testResults: 'test-results/junit.xml'
                 }
             }
         }
@@ -35,7 +36,9 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 sh '''
-                    docker build -t "${DOCKER_REPO}:${IMAGE_TAG}" -t "${DOCKER_REPO}:latest" .
+                    docker build \
+                    -t "${DOCKER_REPO}:${IMAGE_TAG}" \
+                    -t "${DOCKER_REPO}:latest" .
                 '''
             }
         }
@@ -48,7 +51,9 @@ pipeline {
                     passwordVariable: 'DOCKER_PASS'
                 )]) {
                     sh '''
-                        echo "$DOCKER_PASS" | docker login -u "$DOCKER_USER" --password-stdin
+                        echo "$DOCKER_PASS" | docker login \
+                        -u "$DOCKER_USER" --password-stdin
+
                         docker push "${DOCKER_REPO}:${IMAGE_TAG}"
                         docker push "${DOCKER_REPO}:latest"
                     '''
@@ -60,11 +65,15 @@ pipeline {
             steps {
                 sh '''
                     docker rm -f "${APP_NAME}" || true
-                    docker run -d --name "${APP_NAME}" --restart unless-stopped \
-                      -p "${DEPLOY_PORT}:80" "${DOCKER_REPO}:${IMAGE_TAG}"
-                    sleep 2
-                    docker ps --filter "name=${APP_NAME}"
-                    curl -f "http://localhost:${DEPLOY_PORT}" > /dev/null
+
+                    docker run -d \
+                    --name "${APP_NAME}" \
+                    --restart unless-stopped \
+                    -p "${DEPLOY_PORT}:80" \
+                    "${DOCKER_REPO}:${IMAGE_TAG}"
+
+                    sleep 3
+                    curl -f "http://localhost:${DEPLOY_PORT}"
                 '''
             }
         }
@@ -75,10 +84,11 @@ pipeline {
             sh 'docker logout || true'
         }
         success {
-            echo "Pipeline succeeded! Live app running at http://localhost:${DEPLOY_PORT}"
+            echo "Pipeline successful! App running on port 3000."
         }
         failure {
-            echo 'Pipeline failed! Quality gate halted build, push, and deployment.'
+            echo 'Pipeline failed. Check the stage logs.'
         }
     }
 }
+
